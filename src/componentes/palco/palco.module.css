@@ -1,0 +1,324 @@
+/*
+ * Abertura e projeto principal são uma cena só. As páginas ficam na parede
+ * interna de um cilindro, e a câmera anda até a do centro.
+ *
+ * PalcoAnimado.tsx escreve quatro números conforme a rolagem, e todo o resto
+ * é conta de CSS. Sem JavaScript, a cena fica na posição de abertura.
+ *   --zoom     0 longe, 1 perto
+ *   --escala   tamanho aparente da página central
+ *   --leitura  0 topo da página, 1 rodapé
+ *   --giro     graus, conforme o mouse
+ */
+.palco {
+  --largura: 72vw;
+  --perspectiva: 90vw;
+  --raio: 180vw;
+  --passo: 24deg;
+  --escala-inicial: 0.6;
+  --topo-inicial: 0.55;
+  --topo-final: 0.47;
+  --desvio: 0vw;
+
+  --zoom: 0;
+  --escala: var(--escala-inicial);
+  --leitura: 0;
+  --giro: 0;
+
+  position: relative;
+  height: 350vh;
+}
+
+/* Destino do link "Projetos": o ponto da rolagem em que o projeto está aberto. */
+.ancora {
+  position: absolute;
+  top: 88vh;
+}
+
+.cena {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: var(--color-preto);
+  transition: background-color 0.7s ease-out;
+}
+
+.palco[data-cena="projeto"] .cena {
+  background: var(--fundo);
+}
+
+/* A linha dos olhos fica no chão: por isso as páginas parecem altas. */
+.espaco {
+  position: absolute;
+  inset: 0;
+  perspective: var(--perspectiva);
+  perspective-origin: 50% 100%;
+}
+
+.arco {
+  --topo: calc(var(--topo-inicial) + (var(--topo-final) - var(--topo-inicial)) * var(--zoom));
+
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(
+      calc(var(--desvio) * var(--zoom) / var(--escala)),
+      calc(-100svh * (1 - var(--topo)) / var(--escala)),
+      calc(var(--perspectiva) - var(--perspectiva) / var(--escala) + var(--raio))
+    )
+    rotateY(calc(var(--giro) * (1 - var(--zoom)) * 1deg));
+}
+
+.folha {
+  position: absolute;
+  top: 0;
+  left: calc(var(--largura) / -2);
+  width: var(--largura);
+  height: calc(100svh * (1 - var(--topo-inicial)) / var(--escala-inicial) * 1.15);
+  transform: rotateY(calc(var(--posicao) * var(--passo))) translateZ(calc(var(--raio) * -1));
+}
+
+.folha > div {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+  animation: subir 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(max(var(--posicao), var(--posicao) * -1) * 90ms);
+}
+
+/* Páginas vizinhas saem de cena quando a câmera chega perto. */
+.lateral {
+  opacity: calc(1 - (var(--zoom) - 0.45) / 0.4);
+}
+
+.lateral img {
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* A página central percorre do topo ao rodapé. A altura vem da proporção da captura. */
+.pagina {
+  position: relative;
+  aspect-ratio: var(--proporcao-celular);
+  transform: translateY(calc(var(--leitura) * -1 * (100% - (1 - var(--topo-final)) * 100svh)));
+}
+
+.pagina img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(38%);
+  }
+}
+
+/* ---------- Nome ---------- */
+.nome {
+  --sumiu: clamp(0, (var(--zoom) - 0.05) / 0.35, 1);
+
+  position: absolute;
+  inset: 0 0 auto;
+  padding: clamp(1.5rem, 5vh, 3rem) 1.25rem 0;
+  text-align: center;
+  opacity: calc(1 - var(--sumiu));
+  transform: translateY(calc(var(--sumiu) * -60px));
+  pointer-events: none;
+}
+
+.palco[data-cena="abertura"] .nome {
+  pointer-events: auto;
+}
+
+.nome h1 {
+  font-size: 19.5vw;
+  font-stretch: 125%;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.nome h1 span {
+  display: block;
+}
+
+/* ---------- Projeto principal ---------- */
+.projeto {
+  --botao: var(--texto);
+  --botao-texto: var(--fundo);
+
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5vh 1.25rem 0;
+  color: var(--texto);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.palco[data-cena="projeto"] .projeto {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.25s;
+}
+
+.projeto h2 {
+  view-transition-name: nome-do-projeto;
+  font-size: 11.4vw;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+/* As frases ocupam o mesmo lugar, e só a atual aparece. */
+.passos {
+  display: grid;
+  margin: 14px 0;
+}
+
+.passos li {
+  grid-area: 1 / 1;
+  max-width: 30ch;
+  font-size: 1.1875rem;
+  font-weight: 520;
+  line-height: 1.24;
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.3s,
+    translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.passos li[data-atual] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.parada {
+  display: none;
+}
+
+/* ---------- Telas largas ---------- */
+@media (min-width: 56.25rem) {
+  .palco {
+    --largura: 50vw;
+    --perspectiva: 36vw;
+    --raio: 185vw;
+    --passo: 16deg;
+    --escala-inicial: 0.33;
+    --topo-inicial: 0.56;
+    --topo-final: 0.08;
+    --desvio: 21.5vw;
+
+    height: 390vh;
+  }
+
+  .pagina {
+    aspect-ratio: var(--proporcao-computador);
+  }
+
+  .nome {
+    padding-top: clamp(1.75rem, 7.5vh, 5.25rem);
+  }
+
+  .nome h1 {
+    font-size: 10.4vw;
+  }
+
+  .nome h1 span {
+    display: inline;
+  }
+
+  .projeto {
+    inset: 0 auto 0 0;
+    justify-content: center;
+    width: 45vw;
+    padding: 0 2vw 6vh clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .projeto h2 {
+    font-size: clamp(2.25rem, 4.9vw, 6rem);
+  }
+
+  .passos {
+    margin: 4vh 0;
+  }
+
+  .passos li {
+    max-width: 25ch;
+    font-size: clamp(1.25rem, 1.95vw, 2rem);
+  }
+}
+
+/* ---------- Menos movimento: a cena fica parada, e o projeto vem logo abaixo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .palco {
+    height: auto;
+  }
+
+  .ancora {
+    top: 100svh;
+  }
+
+  .cena {
+    position: relative;
+    height: auto;
+  }
+
+  .espaco {
+    --zoom: 0;
+    --escala: var(--escala-inicial);
+    --leitura: 0;
+    --giro: 0;
+
+    position: relative;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .nome {
+    pointer-events: auto;
+  }
+
+  .projeto {
+    position: static;
+    width: auto;
+    padding: 5.5rem clamp(1.25rem, 4vw, 4rem);
+    background: var(--fundo);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .passos {
+    gap: 1rem;
+  }
+
+  .passos li {
+    grid-area: auto;
+    max-width: 48ch;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .parada {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 3rem;
+    border-radius: 12px;
+  }
+}

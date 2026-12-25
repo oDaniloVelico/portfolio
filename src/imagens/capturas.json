@@ -1,0 +1,223 @@
+{
+  "acordo-coletivo": {
+    "celular": {
+      "src": "/capturas/acordo-coletivo/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/acordo-coletivo/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/acordo-coletivo/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 3320
+    },
+    "computador-topo": {
+      "src": "/capturas/acordo-coletivo/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 3320
+    }
+  },
+  "atuacao-do-sindicato": {
+    "celular": {
+      "src": "/capturas/atuacao-do-sindicato/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/atuacao-do-sindicato/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/atuacao-do-sindicato/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 5097
+    },
+    "computador-topo": {
+      "src": "/capturas/atuacao-do-sindicato/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 4320
+    }
+  },
+  "clt-nao-obriga": {
+    "celular": {
+      "src": "/capturas/clt-nao-obriga/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/clt-nao-obriga/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/clt-nao-obriga/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 3707
+    },
+    "computador-topo": {
+      "src": "/capturas/clt-nao-obriga/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 3707
+    }
+  },
+  "escala-5x2": {
+    "celular": {
+      "src": "/capturas/escala-5x2/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/escala-5x2/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/escala-5x2/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 4786
+    },
+    "computador-topo": {
+      "src": "/capturas/escala-5x2/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 4320
+    }
+  },
+  "este-portfolio": {
+    "celular": {
+      "src": "/capturas/este-portfolio/celular-ate-720.webp",
+      "width": 702,
+      "height": 10633
+    },
+    "celular-topo": {
+      "src": "/capturas/este-portfolio/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/este-portfolio/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 5400
+    },
+    "computador-topo": {
+      "src": "/capturas/este-portfolio/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 4320
+    }
+  },
+  "peticao-plr": {
+    "celular": {
+      "src": "/capturas/peticao-plr/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/peticao-plr/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/peticao-plr/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 3909
+    },
+    "computador-topo": {
+      "src": "/capturas/peticao-plr/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 3909
+    }
+  },
+  "sala-de-descanso": {
+    "celular": {
+      "src": "/capturas/sala-de-descanso/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/sala-de-descanso/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/sala-de-descanso/computador-ate-1440.webp",
+      "width": 1440,
+      "height": 5103
+    },
+    "computador-topo": {
+      "src": "/capturas/sala-de-descanso/computador-topo-ate-1440.webp",
+      "width": 1440,
+      "height": 4320
+    }
+  },
+  "sindpetshop": {
+    "celular-artigo": {
+      "src": "/capturas/sindpetshop/celular-artigo-ate-720.webp",
+      "width": 720,
+      "height": 1558
+    },
+    "celular-convencao": {
+      "src": "/capturas/sindpetshop/celular-convencao-ate-720.webp",
+      "width": 720,
+      "height": 1255
+    },
+    "celular-denuncia": {
+      "src": "/capturas/sindpetshop/celular-denuncia-ate-720.webp",
+      "width": 720,
+      "height": 1255
+    },
+    "celular-privacidade": {
+      "src": "/capturas/sindpetshop/celular-privacidade-ate-720.webp",
+      "width": 720,
+      "height": 1558
+    },
+    "celular": {
+      "src": "/capturas/sindpetshop/celular-ate-720.webp",
+      "width": 702,
+      "height": 6120
+    },
+    "celular-topo": {
+      "src": "/capturas/sindpetshop/celular-topo-ate-720.webp",
+      "width": 702,
+      "height": 1685
+    },
+    "computador": {
+      "src": "/capturas/sindpetshop/computador-ate-1440.webp",
+      "width": 1800,
+      "height": 9824
+    },
+    "computador-topo": {
+      "src": "/capturas/sindpetshop/computador-topo-ate-1440.webp",
+      "width": 1800,
+      "height": 5400
+    },
+    "conteudo": {
+      "src": "/capturas/sindpetshop/conteudo-ate-1440.webp",
+      "width": 1440,
+      "height": 1500
+    },
+    "pagina-contato": {
+      "src": "/capturas/sindpetshop/pagina-contato-ate-1440.webp",
+      "width": 1440,
+      "height": 3336
+    },
+    "pagina-denuncia": {
+      "src": "/capturas/sindpetshop/pagina-denuncia-ate-1440.webp",
+      "width": 1440,
+      "height": 2306
+    },
+    "pagina-empresas": {
+      "src": "/capturas/sindpetshop/pagina-empresas-ate-1440.webp",
+      "width": 1440,
+      "height": 2445
+    },
+    "privacidade": {
+      "src": "/capturas/sindpetshop/privacidade-ate-1440.webp",
+      "width": 1440,
+      "height": 1000
+    }
+  }
+}

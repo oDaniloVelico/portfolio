@@ -1,0 +1,230 @@
+/*
+ * No celular, os quadros ficam um embaixo do outro. Em tela larga, a faixa fica
+ * presa e anda na horizontal conforme a rolagem:
+ *   --andou    0 a 1, quanto da faixa já passou
+ *   --rolagem  0 a 1, quanto as páginas dentro de cada quadro já rolaram
+ */
+.entrada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70svh;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+}
+
+.entrada h2 {
+  font-size: clamp(2.5rem, 12.2vw, 7rem);
+}
+
+.quadro {
+  --botao: var(--texto);
+  --botao-texto: var(--fundo);
+
+  position: relative;
+  overflow: clip;
+  padding: 4.5rem 1.25rem 0;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.quadro h3 {
+  font-size: clamp(2.5rem, 5.6vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.quadro[data-letra="estreita"] h3 {
+  font-size: clamp(3.25rem, min(7.6vw, 13.5vh), 8.5rem);
+  font-stretch: 62%;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.quadro[data-letra="larga"] h3 {
+  font-stretch: 122%;
+}
+
+.tela {
+  display: none;
+}
+
+.fone {
+  position: relative;
+  width: min(74vw, 340px);
+  height: min(128vw, 590px);
+  margin: 2.75rem auto 0;
+  overflow: hidden;
+  border: 8px solid #101114;
+  border-bottom: 0;
+  border-radius: 34px 34px 0 0;
+  background: #101114;
+}
+
+.tela img,
+.fone img {
+  width: 100%;
+  height: auto;
+}
+
+.fone img {
+  border-radius: 26px 26px 0 0;
+}
+
+@media (min-width: 56.25rem) {
+  .secao {
+    --entrada: 62vw;
+    --quadro: 86vw;
+    --percurso: calc(var(--entrada) + var(--quantidade) * var(--quadro) - 100vw);
+  }
+
+  .entrada {
+    flex: none;
+    width: var(--entrada);
+  }
+
+  .entrada h2 {
+    font-size: clamp(3rem, 7.4vw, 8.5rem);
+  }
+
+  .quadro {
+    flex: none;
+    width: var(--quadro);
+    height: 100vh;
+    min-height: 640px;
+    padding: 0;
+  }
+
+  .texto {
+    position: absolute;
+    z-index: 1;
+    left: 5vw;
+  }
+
+  .tela,
+  .fone {
+    position: absolute;
+    display: block;
+    height: var(--altura);
+    margin: 0;
+  }
+
+  .tela {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 0.3);
+  }
+
+  .fone {
+    border-bottom: 8px solid #101114;
+    border-radius: 34px;
+    box-shadow: 0 26px 60px rgb(0 0 0 / 0.42);
+  }
+
+  .fone img {
+    border-radius: 26px;
+  }
+
+  /* Três composições que se revezam, para o ritmo não se repetir. */
+  .quadro:nth-of-type(3n + 1) .texto {
+    bottom: 17vh;
+    width: 30vw;
+  }
+
+  .quadro:nth-of-type(3n + 1) .tela {
+    --altura: 110vh;
+
+    top: 10vh;
+    left: 37vw;
+    width: 41vw;
+  }
+
+  .quadro:nth-of-type(3n + 1) .fone {
+    --altura: 84vh;
+
+    top: 27vh;
+    left: 67vw;
+    width: 15vw;
+  }
+
+  .quadro:nth-of-type(3n + 2) .texto {
+    top: 11vh;
+    left: 50vw;
+    width: 33vw;
+  }
+
+  .quadro:nth-of-type(3n + 2) .tela {
+    --altura: 82vh;
+
+    top: -7vh;
+    left: 4vw;
+    width: 40vw;
+  }
+
+  .quadro:nth-of-type(3n + 2) .fone {
+    --altura: 78vh;
+
+    top: 36vh;
+    left: 32vw;
+    width: 15vw;
+  }
+
+  /* Preso por baixo: um nome longo cresce para cima, sem encostar na captura. */
+  .quadro:nth-of-type(3n) .texto {
+    bottom: 45vh;
+    width: 50vw;
+  }
+
+  .quadro:nth-of-type(3n) .tela {
+    --altura: 60vh;
+
+    top: 60vh;
+    left: 5vw;
+    width: 52vw;
+  }
+
+  .quadro:nth-of-type(3n) .fone {
+    --altura: 110vh;
+
+    top: 9vh;
+    left: 60vw;
+    width: 20vw;
+  }
+}
+
+@media (min-width: 56.25rem) and (prefers-reduced-motion: no-preference) {
+  .secao {
+    height: calc(var(--percurso) + 100vh);
+  }
+
+  .preso {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+
+  .trilho {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    transform: translateX(calc(var(--andou, 0) * -1 * var(--percurso)));
+    will-change: transform;
+  }
+
+  .tela img {
+    transform: translateY(calc(var(--rolagem, 0) * -0.62 * (100% - var(--altura))));
+  }
+
+  .fone img {
+    transform: translateY(calc(var(--rolagem, 0) * -0.5 * (100% - var(--altura))));
+  }
+}
+
+@media (min-width: 56.25rem) and (prefers-reduced-motion: reduce) {
+  .entrada,
+  .quadro {
+    width: 100%;
+  }
+}

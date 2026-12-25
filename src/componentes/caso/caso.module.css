@@ -1,0 +1,231 @@
+.faixa {
+  --margem: clamp(1.25rem, 4vw, 4rem);
+  --respiro: clamp(5.5rem, 10vw, 10rem);
+  --botao: var(--texto);
+  --botao-texto: var(--fundo);
+
+  overflow: clip;
+  padding: var(--respiro) var(--margem);
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* A imagem da capa encosta na faixa seguinte. */
+.faixa.abertura {
+  padding-block: clamp(1rem, 2.4vh, 1.75rem) 0;
+}
+
+/* O mesmo nome existe no título da página inicial: ao clicar, um vira o outro. */
+.nome {
+  view-transition-name: nome-do-projeto;
+  font-size: 9.2vw;
+  font-stretch: 125%;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.capa {
+  aspect-ratio: 4 / 5;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+}
+
+.capa img,
+.telas img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Decisões ---------- */
+.explicacao {
+  display: grid;
+  gap: 1.5rem 6vw;
+}
+
+.telas {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.telas > div {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.endereco {
+  display: block;
+  width: fit-content;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding-block: 0.25rem;
+  font-size: 8vw;
+  font-stretch: 70%;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+}
+
+/* Nestes dois formatos, as telas encostam na faixa seguinte. */
+.decisao[data-formato="celulares"],
+.decisao[data-formato="larga"] {
+  margin-bottom: calc(var(--respiro) * -1);
+}
+
+/* Páginas inteiras lado a lado: três em tela larga, duas no celular. */
+.decisao[data-formato="paginas"] .telas {
+  --janela: 62vw;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.625rem, 1.4vw, 1.25rem);
+  align-items: start;
+  margin-inline: calc(var(--margem) * -0.5);
+}
+
+.decisao[data-formato="paginas"] .telas > :nth-child(n + 3) {
+  display: none;
+}
+
+/* Um aparelho no celular, dois em tela larga. A faixa corta os dois por baixo. */
+.decisao[data-formato="celulares"] .telas > div {
+  width: min(74vw, 340px);
+  margin-inline: auto;
+  border: 8px solid #101114;
+  border-bottom: 0;
+  border-radius: 34px 34px 0 0;
+  background: #101114;
+}
+
+.decisao[data-formato="celulares"] .telas img {
+  border-radius: 26px 26px 0 0;
+}
+
+.decisao[data-formato="celulares"] .telas > :nth-child(n + 2) {
+  display: none;
+}
+
+.decisao[data-formato="larga"] .telas > div {
+  aspect-ratio: 4 / 5;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+}
+
+@media (min-width: 56.25rem) {
+  .nome {
+    font-size: 9.8vw;
+  }
+
+  .capa {
+    aspect-ratio: 16 / 9;
+  }
+
+  .explicacao {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .endereco {
+    font-size: 4.3vw;
+  }
+
+  .decisao[data-formato="paginas"] .telas {
+    --janela: 38vw;
+
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .decisao[data-formato="paginas"] .telas > :nth-child(3),
+  .decisao[data-formato="celulares"] .telas > :nth-child(2) {
+    display: block;
+  }
+
+  /* Texto e telas dividem a largura. */
+  .decisao[data-formato="celulares"],
+  .decisao[data-formato="ao-lado"] {
+    display: grid;
+    gap: 5vw;
+  }
+
+  .decisao[data-formato="celulares"] {
+    grid-template-columns: 1fr 44vw;
+  }
+
+  .decisao[data-formato="ao-lado"] {
+    grid-template-columns: 1fr 56vw;
+    align-items: center;
+    margin-right: calc(var(--margem) * -1);
+  }
+
+  .decisao[data-formato="celulares"] .explicacao,
+  .decisao[data-formato="ao-lado"] .explicacao {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  /* Os aparelhos encostam embaixo, mas o texto não. */
+  .decisao[data-formato="celulares"] .explicacao {
+    padding-bottom: clamp(5rem, 8vw, 8rem);
+  }
+
+  .decisao[data-formato="celulares"] .telas,
+  .decisao[data-formato="ao-lado"] .telas {
+    margin-top: 0;
+  }
+
+  .decisao[data-formato="celulares"] .telas {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .decisao[data-formato="celulares"] .telas > div {
+    width: 21vw;
+    height: 34vw;
+    margin: 0;
+  }
+
+  .decisao[data-formato="celulares"] .telas > :nth-child(2) {
+    height: 28.5vw;
+  }
+
+  .decisao[data-formato="larga"] .telas > div {
+    aspect-ratio: 16 / 9;
+  }
+
+  .decisao[data-formato="ao-lado"] .telas > div {
+    border-radius: 10px 0 0 10px;
+  }
+}
+
+/*
+ * As páginas passam juntas, do cabeçalho ao rodapé, conforme a rolagem: assim
+ * dá para ver as partes que se repetem. Onde o navegador não tem esse recurso,
+ * ou com menos movimento, elas aparecem inteiras.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .decisao[data-formato="paginas"] .telas {
+      view-timeline: --paginas;
+    }
+
+    .decisao[data-formato="paginas"] .telas > div {
+      height: var(--janela);
+    }
+
+    .decisao[data-formato="paginas"] .telas img {
+      animation: percorrer linear both;
+      animation-timeline: --paginas;
+      animation-range: contain 5% contain 80%;
+    }
+  }
+}
+
+@keyframes percorrer {
+  to {
+    transform: translateY(calc(var(--janela) - 100%));
+  }
+}

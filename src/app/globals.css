@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-largo: 56.25rem;
+  --color-preto: #0b0c0f;
+  --color-branco: #f6f6f4;
+}
+
+@theme inline {
+  --font-sans: var(--fonte-archivo), system-ui, sans-serif;
+}
+
+/* Título das seções: a letra larga é a marca do site. */
+@utility titulo {
+  font-size: clamp(2.75rem, 6.6vw, 7.5rem);
+  font-stretch: 125%;
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* Parágrafos de apresentação, maiores que o texto comum. */
+@utility texto-grande {
+  font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
+  line-height: 1.4;
+}
+
+/* Transição entre a página inicial e as de caso. Quem não tem suporte só troca de página. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--color-preto);
+    color: var(--color-branco);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

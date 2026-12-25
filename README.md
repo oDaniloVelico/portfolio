@@ -1,5 +1,7 @@
 # Portfólio de Danilo Velico
 
+**Site no ar:** [danilovelico.dev](https://danilovelico.dev)
+
 ![Abertura do site: meu nome e páginas de projetos em pé, dispostas em curva](src/app/opengraph-image.jpg)
 
 Meu site de portfólio, feito com Next.js, TypeScript e Tailwind CSS. A ideia é que, em menos de um minuto, dê para ver o que eu já publiquei e como trabalho.

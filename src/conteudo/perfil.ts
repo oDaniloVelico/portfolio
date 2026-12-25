@@ -6,6 +6,8 @@ export const perfil = {
   descricao:
     "Portfólio de Danilo Velico, desenvolvedor web em São Paulo. Sites institucionais, landing pages e formulários com C#, ASP.NET MVC, JavaScript e WordPress.",
   email: "danilovelico2@gmail.com",
+  telefone: "(11) 98337-6322",
+  telefoneInternacional: "5511983376322",
   linkedin: "https://www.linkedin.com/in/danilo-velico/",
   github: "https://github.com/oDaniloVelico",
   curriculo: "/curriculo-danilo-velico.pdf",
@@ -26,7 +28,7 @@ export const experiencias = [
     empresa: "Yaslip Teleinformática",
     periodo: "Desenvolvedor Web, setembro de 2021 a maio de 2024",
     descricao:
-      "Criei layouts para sites e interfaces em projetos com PHP e JavaScript, e otimizei páginas para performance, conversão e SEO. Também participei de reuniões com clientes.",
+      "Fiz sites em PHP e JavaScript do zero e renovei o layout de sites de clientes. Também trabalhei com WordPress, otimizei páginas para performance, conversão e SEO e participei de reuniões com clientes.",
   },
 ];
 
@@ -40,6 +42,6 @@ export const habilidades = [
 ];
 
 export const sobre = [
-  "Trabalho com web desde 2021. Comecei na Yaslip, com layouts e interfaces, e hoje cuido dos sites do SindPetshop-SP, do desenho à manutenção.",
+  "Trabalho com web desde 2021. Comecei na Yaslip, com sites em PHP e WordPress para clientes, e hoje cuido dos sites do SindPetshop-SP, do desenho à manutenção.",
   "Moro em São Paulo, sou técnico em Informática para Internet pela Etec Parque Belém e tenho inglês intermediário. Uso Claude Code e Codex todos os dias.",
 ];

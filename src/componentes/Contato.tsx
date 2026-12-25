@@ -2,6 +2,9 @@ import { perfil } from "@/conteudo/perfil";
 import { Botao } from "./Botao";
 import { BotaoCopiar } from "./BotaoCopiar";
 
+// O WhatsApp abre com esta mensagem já escrita, e a pessoa pode mudar antes de enviar.
+const linkDoWhatsApp = `https://wa.me/${perfil.telefoneInternacional}?text=${encodeURIComponent("Olá, Danilo! Vi seu portfólio e quero conversar.")}`;
+
 export function Contato() {
   return (
     <section
@@ -22,7 +25,14 @@ export function Contato() {
       >
         {perfil.email}
       </a>
+      <a
+        href={`tel:+${perfil.telefoneInternacional}`}
+        className="mt-2.5 w-fit py-2.5 text-[clamp(1.5rem,1.1rem+2vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.025em] whitespace-nowrap underline decoration-[0.05em] underline-offset-[0.16em]"
+      >
+        {perfil.telefone}
+      </a>
       <div className="mt-8 flex flex-wrap gap-2.5">
+        <Botao href={linkDoWhatsApp}>Chamar no WhatsApp</Botao>
         <BotaoCopiar texto={perfil.email} />
         <Botao href={perfil.linkedin} contorno>
           LinkedIn

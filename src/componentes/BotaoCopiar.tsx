@@ -29,7 +29,7 @@ export function BotaoCopiar({ texto }: { texto: string }) {
   }
 
   return (
-    <button type="button" className={`${estiloDoBotao.cheio} cursor-pointer`} onClick={copiar} aria-live="polite">
+    <button type="button" className={`${estiloDoBotao.contorno} cursor-pointer`} onClick={copiar} aria-live="polite">
       {textos[estado]}
     </button>
   );

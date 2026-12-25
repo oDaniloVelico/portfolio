@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** Prende um valor entre 0 e 1. */
-export const limitar = (valor: number) => Math.min(1, Math.max(0, valor));
+const limitar = (valor: number) => Math.min(1, Math.max(0, valor));
 
 /** Quanto `valor` já andou de `inicio` até `fim`, de 0 a 1. */
 export const fracao = (valor: number, inicio: number, fim: number) => limitar((valor - inicio) / (fim - inicio));

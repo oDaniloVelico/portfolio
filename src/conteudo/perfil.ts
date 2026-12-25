@@ -7,6 +7,7 @@ export const perfil = {
     "Portfólio de Danilo Velico, desenvolvedor web em São Paulo. Sites institucionais, landing pages e formulários com C#, ASP.NET MVC, JavaScript e WordPress.",
   email: "danilovelico2@gmail.com",
   linkedin: "https://www.linkedin.com/in/danilo-velico/",
+  github: "https://github.com/oDaniloVelico",
   curriculo: "/curriculo-danilo-velico.pdf",
 };
 

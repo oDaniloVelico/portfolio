@@ -27,6 +27,9 @@ export function Contato() {
         <Botao href={perfil.linkedin} contorno>
           LinkedIn
         </Botao>
+        <Botao href={perfil.github} contorno>
+          GitHub
+        </Botao>
         <Botao href={perfil.curriculo} contorno download>
           Baixar currículo (PDF)
         </Botao>

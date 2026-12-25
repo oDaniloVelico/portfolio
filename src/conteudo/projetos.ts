@@ -12,7 +12,7 @@ export type Projeto = {
   cores: { fundo: string; texto: string };
 };
 
-export type ProjetoEmDestaque = Projeto & {
+type ProjetoEmDestaque = Projeto & {
   /** Frases que se alternam enquanto a página do projeto rola. */
   passos: string[];
 };

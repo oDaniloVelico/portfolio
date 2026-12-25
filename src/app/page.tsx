@@ -13,7 +13,7 @@ const dadosEstruturados = {
   name: `${perfil.nome} ${perfil.sobrenome}`,
   jobTitle: perfil.cargo,
   url: enderecoDoSite,
-  sameAs: [perfil.linkedin],
+  sameAs: [perfil.linkedin, perfil.github],
   worksFor: { "@type": "Organization", name: "SindPetshop-SP", url: "https://sindpetshop.org.br" },
   alumniOf: { "@type": "EducationalOrganization", name: "Etec Parque Belém" },
   address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
